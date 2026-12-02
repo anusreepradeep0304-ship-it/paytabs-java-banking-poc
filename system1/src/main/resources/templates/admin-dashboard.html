@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PayTabs | Super Admin Dashboard</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+
+        <aside class="sidebar">
+
+            <div class="brand-logo">
+                <span class="logo-icon">P</span>
+                <span>PayTabs</span>
+            </div>
+
+            <div class="sidebar-label">
+                ADMINISTRATION
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <a href="#overview" class="nav-link active">
+                    <span class="nav-icon">▦</span>
+                    Overview
+                </a>
+
+                <a href="#analytics" class="nav-link">
+                    <span class="nav-icon">◔</span>
+                    Analytics
+                </a>
+
+                <a href="#transactions" class="nav-link">
+                    <span class="nav-icon">↔</span>
+                    All Transactions
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-info">
+                    <span class="online-dot"></span>
+                    Administrator access
+                </div>
+
+                <form th:action="@{/logout}" method="post">
+                    <button type="submit" class="logout-button">
+                        Sign out
+                    </button>
+                </form>
+
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+
+        <main class="dashboard-main">
+
+            <header class="topbar">
+
+                <div>
+                    <strong>Administration Console</strong>
+                    <p>Transaction Management</p>
+                </div>
+
+                <div class="user-profile">
+
+                    <div class="avatar">A</div>
+
+                    <div>
+                        <strong>Super Admin</strong>
+                        <p>Administrator</p>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <div class="dashboard-content" id="overview">
+
+                <section class="page-heading">
+
+                    <span class="eyebrow">
+                        TRANSACTION INTELLIGENCE
+                    </span>
+
+                    <h1>Operations Overview</h1>
+
+                    <p>
+                        Monitor recorded transactions, payment
+                        performance and processing activity.
+                    </p>
+
+                </section>
+
+                <!-- KPI Cards -->
+
+                <section class="kpi-grid">
+
+                    <article class="kpi-card">
+
+                        <div class="kpi-header">
+                            <span>Total Transactions</span>
+                            <span class="kpi-icon">↔</span>
+                        </div>
+
+                        <h2 th:text="${totalTransactions}">0</h2>
+
+                        <p>All recorded transactions</p>
+
+                    </article>
+
+                    <article class="kpi-card">
+
+                        <div class="kpi-header">
+                            <span>Successful</span>
+                            <span class="kpi-icon success-icon">✓</span>
+                        </div>
+
+                        <h2 th:text="${successfulTransactions}">0</h2>
+
+                        <p>Successfully processed</p>
+
+                    </article>
+
+                    <article class="kpi-card">
+
+                        <div class="kpi-header">
+                            <span>Declined</span>
+                            <span class="kpi-icon danger-icon">×</span>
+                        </div>
+
+                        <h2 th:text="${declinedTransactions}">0</h2>
+
+                        <p>Unsuccessful transactions</p>
+
+                    </article>
+
+                    <article class="kpi-card">
+
+                        <div class="kpi-header">
+                            <span>Processed Volume</span>
+                            <span class="kpi-icon">∑</span>
+                        </div>
+
+                        <h2 th:text="${#numbers.formatDecimal(totalVolume, 1, 'COMMA', 2, 'POINT')}">
+                            0.00
+                        </h2>
+
+                        <p>Total successful transaction amount</p>
+
+                    </article>
+
+                </section>
+
+                <!-- Transaction Analytics -->
+
+                <section class="analytics-grid" id="analytics">
+
+                    <article class="panel">
+
+                        <div class="panel-heading">
+                            <h2>Transaction Performance</h2>
+                            <p>Successful versus declined transactions</p>
+                        </div>
+
+                        <div class="chart-container">
+
+                            <div class="donut-chart"
+                                 th:style="|--rate: ${successRate}%;|"
+                                 role="img"
+                                 th:attr="aria-label=|Success rate ${successRate} percent|">
+
+                                <div class="donut-center">
+
+                                    <strong th:text="|${#numbers.formatDecimal(successRate, 1, 1)}%|">
+                                        0%
+                                    </strong>
+
+                                    <span>Success Rate</span>
+
+                                </div>
+
+                            </div>
+
+                            <div class="chart-legend">
+
+                                <div class="legend-row">
+
+                                    <span class="legend-dot success-dot"></span>
+
+                                    <span>Successful</span>
+
+                                    <strong th:text="${successfulTransactions}">
+                                        0
+                                    </strong>
+
+                                </div>
+
+                                <div class="legend-row">
+
+                                    <span class="legend-dot declined-dot"></span>
+
+                                    <span>Declined</span>
+
+                                    <strong th:text="${declinedTransactions}">
+                                        0
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <p class="chart-note"
+                           th:if="${totalTransactions == 0}">
+                            No transaction data available yet.
+                        </p>
+
+                    </article>
+
+                    <article class="panel">
+
+                        <div class="panel-heading">
+                            <h2>Processing Summary</h2>
+                            <p>Transaction outcome distribution</p>
+                        </div>
+
+                        <div class="metric-row">
+
+                            <div class="metric-label">
+
+                                <span>Successful transactions</span>
+
+                                <strong th:text="${successfulTransactions}">
+                                    0
+                                </strong>
+
+                            </div>
+
+                            <div class="progress-track">
+
+                                <div class="progress-fill success-fill"
+                                     th:style="|width: ${successRate}%;|">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="metric-row">
+
+                            <div class="metric-label">
+
+                                <span>Declined transactions</span>
+
+                                <strong th:text="${declinedTransactions}">
+                                    0
+                                </strong>
+
+                            </div>
+
+                            <div class="progress-track">
+
+                                <div class="progress-fill declined-fill"
+                                     th:style="|width: ${totalTransactions == 0 ? 0 : 100 - successRate}%;|">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="summary-note">
+
+                            <strong>Transaction Monitoring</strong>
+
+                            <p>
+                                Statistics are calculated directly from
+                                recorded transaction data and updated
+                                whenever the dashboard is refreshed.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+                <!-- All Transactions -->
+
+                <section class="panel history-panel" id="transactions">
+
+                    <div class="table-heading">
+
+                        <div>
+                            <h2>All Transactions</h2>
+                            <p>Monitor transaction records across accounts.</p>
+                        </div>
+
+                        <a th:href="@{/admin/dashboard}"
+                           class="secondary-button">
+                            Refresh Data
+                        </a>
+
+                    </div>
+
+                    <div class="table-controls">
+
+                        <input type="search"
+                               id="transactionSearch"
+                               class="search-input"
+                               aria-label="Search transactions"
+                               placeholder="Search transactions...">
+
+                        <select id="statusFilter"
+                                class="filter-select"
+                                aria-label="Filter by status">
+
+                            <option value="all">All Statuses</option>
+                            <option value="SUCCESS">Successful</option>
+                            <option value="DECLINED">Declined</option>
+
+                        </select>
+
+                        <select id="typeFilter"
+                                class="filter-select"
+                                aria-label="Filter by transaction type">
+
+                            <option value="all">All Types</option>
+                            <option value="topup">Top-up</option>
+                            <option value="withdraw">Withdrawal</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table class="transaction-table"
+                               id="transactionTable">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Transaction ID</th>
+                                    <th>Card Number</th>
+                                    <th>Type</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Balance After</th>
+                                    <th>Date &amp; Time</th>
+                                    <th>Details</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <tr th:each="txn : ${transactions}"
+                                    th:attr="data-status=${txn['status']},data-type=${txn['type']}">
+
+                                    <td th:text="|#TXN-${txn['id']}|">
+                                    </td>
+
+                                    <td th:text="${txn['card']}">
+                                    </td>
+
+                                    <td th:text="${txn['type'] == 'topup' ? 'Top-up' : 'Withdrawal'}">
+                                    </td>
+
+                                    <td th:text="${#numbers.formatDecimal(txn['amount'], 1, 'COMMA', 2, 'POINT')}">
+                                    </td>
+
+                                    <td>
+
+                                        <span class="status-badge"
+                                              th:classappend="${txn['status'] == 'SUCCESS' ? 'status-success' : 'status-declined'}"
+                                              th:text="${txn['status']}">
+                                        </span>
+
+                                    </td>
+
+                                    <td th:text="${txn['balanceAfter'] != null ? #numbers.formatDecimal(txn['balanceAfter'], 1, 'COMMA', 2, 'POINT') : '—'}">
+                                    </td>
+
+                                    <td class="transaction-date"
+                                        th:text="${txn['timestamp']}">
+                                    </td>
+
+                                    <td th:text="${txn['reason'] != null ? txn['reason'] : 'Completed'}">
+                                    </td>
+
+                                </tr>
+
+                                <tr th:if="${#lists.isEmpty(transactions)}">
+
+                                    <td colspan="8" class="empty-state">
+                                        No transactions recorded yet.
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+                <footer class="dashboard-footer">
+                    PayTabs Banking PoC · Administration Console
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script th:src="@{/js/dashboard.js}" defer></script>
+
+</body>
+
+</html>

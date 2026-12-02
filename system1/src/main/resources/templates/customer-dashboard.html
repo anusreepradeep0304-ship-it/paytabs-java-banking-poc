@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PayTabs | Customer Dashboard</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar Navigation -->
+
+        <aside class="sidebar">
+
+            <div class="brand-logo">
+                <span class="logo-icon">P</span>
+                <span>PayTabs</span>
+            </div>
+
+            <div class="sidebar-label">
+                CUSTOMER PORTAL
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <a href="#overview" class="nav-link active">
+                    <span class="nav-icon">▦</span>
+                    Overview
+                </a>
+
+                <a href="#history" class="nav-link">
+                    <span class="nav-icon">↔</span>
+                    Transactions
+                </a>
+
+                <a href="#quick-transaction" class="nav-link">
+                    <span class="nav-icon">+</span>
+                    Manage Funds
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-info">
+                    <span class="online-dot"></span>
+                    Customer account
+                </div>
+
+                <form th:action="@{/logout}" method="post">
+                    <button type="submit" class="logout-button">
+                        Sign out
+                    </button>
+                </form>
+
+            </div>
+
+        </aside>
+
+        <!-- Main Dashboard -->
+
+        <main class="dashboard-main">
+
+            <header class="topbar">
+
+                <div>
+                    <strong>Account Overview</strong>
+                    <p>Personal Banking</p>
+                </div>
+
+                <div class="user-profile">
+
+                    <div class="avatar">C</div>
+
+                    <div>
+                        <strong th:text="${account['ownerName']}">
+                            Customer
+                        </strong>
+                        <p>Customer Account</p>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <div class="dashboard-content" id="overview">
+
+                <section class="page-heading">
+
+                    <span class="eyebrow">YOUR BANKING SPACE</span>
+
+                    <h1>
+                        Welcome,
+                        <span th:text="${account['ownerName']}">
+                            Customer
+                        </span>
+                    </h1>
+
+                    <p>
+                        Manage your funds and keep track of
+                        your account activity in one place.
+                    </p>
+
+                </section>
+
+                <!-- Transaction Notifications -->
+
+                <div class="alert alert-success" th:if="${success}" th:text="${success}">
+                </div>
+
+                <div class="alert alert-error" th:if="${error}" th:text="${error}">
+                </div>
+
+                <div class="customer-grid">
+
+                    <!-- Balance Card -->
+
+                    <section class="balance-card">
+
+                        <div class="balance-header">
+                            <span>AVAILABLE BALANCE</span>
+                            <strong>PayTabs</strong>
+                        </div>
+
+                        <h2 th:text="${#numbers.formatDecimal(account['balance'], 1, 'COMMA', 2, 'POINT')}">
+                            0.00
+                        </h2>
+
+                        <div class="card-chip"></div>
+
+                        <div class="masked-card" th:text="${account['card']}">
+                            **** **** **** 0000
+                        </div>
+
+                        <div class="balance-footer">
+
+                            <div>
+                                <small>CARD HOLDER</small>
+
+                                <strong th:text="${account['ownerName']}">
+                                    Customer
+                                </strong>
+                            </div>
+
+                            <span class="card-network">VISA</span>
+
+                        </div>
+
+                    </section>
+
+                    <!-- Transaction Form -->
+
+                    <section class="panel" id="quick-transaction">
+
+                        <div class="panel-heading">
+                            <h2>Quick Transaction</h2>
+                            <p>Add or withdraw funds from your account.</p>
+                        </div>
+
+                        <form th:action="@{/customer/transaction}" method="post">
+
+                            <div class="form-group">
+
+                                <label for="type">
+                                    Transaction Type
+                                </label>
+
+                                <select id="type" name="type" required>
+                                    <option value="topup">Top-up</option>
+                                    <option value="withdraw">Withdrawal</option>
+                                </select>
+
+                            </div>
+
+                            <div class="form-row">
+
+                                <div class="form-group">
+
+                                    <label for="amount">Amount</label>
+
+                                    <input type="number" id="amount" name="amount" min="0.01" step="0.01"
+                                        placeholder="0.00" required>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="pin">Confirm PIN</label>
+
+                                    <input type="password" id="pin" name="pin" inputmode="numeric" autocomplete="off"
+                                        placeholder="Enter PIN" required>
+
+                                </div>
+
+                            </div>
+
+                            <button type="submit" class="primary-button">
+                                Confirm Transaction
+                            </button>
+
+                        </form>
+
+                    </section>
+
+                </div>
+
+                <!-- Transaction History -->
+
+                <section class="panel history-panel" id="history">
+
+                    <div class="table-heading">
+
+                        <div>
+                            <h2>Transaction History</h2>
+                            <p>Review your recent account activity.</p>
+                        </div>
+
+                        <input type="search" id="transactionSearch" class="search-input"
+                            aria-label="Search transactions" placeholder="Search transactions...">
+
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table class="transaction-table" id="transactionTable">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Transaction ID</th>
+                                    <th>Type</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Balance After</th>
+                                    <th>Date &amp; Time</th>
+                                    <th>Details</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <tr th:each="txn : ${transactions}">
+
+                                    <td th:text="|#TXN-${txn['id']}|">
+                                    </td>
+
+                                    <td th:text="${txn['type'] == 'topup' ? 'Top-up' : 'Withdrawal'}">
+                                    </td>
+
+                                    <td th:text="${#numbers.formatDecimal(txn['amount'], 1, 'COMMA', 2, 'POINT')}">
+                                    </td>
+
+                                    <td>
+
+                                        <span class="status-badge"
+                                            th:classappend="${txn['status'] == 'SUCCESS' ? 'status-success' : 'status-declined'}"
+                                            th:text="${txn['status']}">
+                                        </span>
+
+                                    </td>
+
+                                    <td
+                                        th:text="${txn['balanceAfter'] != null ? #numbers.formatDecimal(txn['balanceAfter'], 1, 'COMMA', 2, 'POINT') : '—'}">
+                                    </td>
+
+                                    <td class="transaction-date" th:text="${txn['timestamp']}">
+                                    </td>
+
+                                    <td th:text="${txn['reason'] != null ? txn['reason'] : 'Completed'}">
+                                    </td>
+
+                                </tr>
+
+                                <tr th:if="${#lists.isEmpty(transactions)}">
+
+                                    <td colspan="7" class="empty-state">
+                                        No transactions yet.
+                                        Your account activity will appear here.
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+                <footer class="dashboard-footer">
+                    PayTabs Banking PoC · Internship Assessment
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script th:src="@{/js/dashboard.js}" defer></script>
+
+</body>
+
+</html>

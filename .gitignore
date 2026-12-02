@@ -1,0 +1,27 @@
+# Maven build files
+target/
+*.class
+*.jar
+
+# IDE configuration
+.idea/
+*.iml
+.vscode/
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Sensitive configuration
+.env
+.env.*
+!.env.example
+application-local.properties
+*.jks
+*.p12
+*.pem
+*.key
+
+# Operating system files
+.DS_Store
+Thumbs.db

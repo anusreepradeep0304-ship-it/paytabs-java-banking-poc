@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PayTabs | Secure Banking Portal</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="login-body">
+
+    <main class="login-layout">
+
+        <section class="login-brand">
+
+            <div class="brand-logo">
+                <span class="logo-icon">P</span>
+                <span>PayTabs</span>
+            </div>
+
+            <div class="brand-content">
+
+                <span class="eyebrow">
+                    BANKING & TRANSACTION PLATFORM
+                </span>
+
+                <h1>
+                    Banking made<br>
+                    <span>simple and secure.</span>
+                </h1>
+
+                <p>
+                    A unified platform for managing accounts,
+                    processing transactions and monitoring
+                    payment activity.
+                </p>
+
+                <div class="feature-list">
+
+                    <div class="feature-item">
+                        <span class="feature-icon">01</span>
+                        <div>
+                            <strong>Secure Authentication</strong>
+                            <p>Protected account access</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <span class="feature-icon">02</span>
+                        <div>
+                            <strong>Real-time Transactions</strong>
+                            <p>Seamless payment processing</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <span class="feature-icon">03</span>
+                        <div>
+                            <strong>Transaction Monitoring</strong>
+                            <p>Centralised activity insights</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <footer class="brand-footer">
+                PayTabs Internship Assessment · Banking PoC
+            </footer>
+
+        </section>
+
+        <section class="login-panel">
+
+            <div class="login-card">
+
+                <span class="eyebrow">SECURE ACCESS</span>
+
+                <h2>Welcome back</h2>
+
+                <p class="login-subtitle">
+                    Sign in to access your banking dashboard.
+                </p>
+
+                <div class="alert alert-error"
+                     th:if="${param.error}">
+                    Invalid credentials. Please try again.
+                </div>
+
+                <div class="alert alert-success"
+                     th:if="${param.logout}">
+                    You have been successfully signed out.
+                </div>
+
+                <form th:action="@{/login}" method="post">
+
+                    <div class="form-group">
+
+                        <label for="username">
+                            Card number or Admin username
+                        </label>
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Enter your login ID"
+                            autocomplete="username"
+                            required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="password">
+                            PIN or Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your credentials"
+                            autocomplete="current-password"
+                            required>
+
+                    </div>
+
+                    <button type="submit" class="primary-button">
+                        Sign in securely
+                    </button>
+
+                </form>
+
+                <div class="login-info">
+
+                    <h4>Account access</h4>
+
+                    <p>
+                        <strong>Customer:</strong>
+                        Sign in using your card number and PIN.
+                    </p>
+
+                    <p>
+                        <strong>Super Admin:</strong>
+                        Sign in using your administrator credentials.
+                    </p>
+
+                </div>
+
+                <p class="security-note">
+                    Protected by role-based authentication
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>
