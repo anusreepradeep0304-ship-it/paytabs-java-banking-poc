@@ -395,16 +395,17 @@ account summaries and transaction monitoring.
 | Unsupported card range | Transaction declined | Passed |
 | Negative amount | Request rejected | Passed |
 | Customer login | Customer dashboard displayed | Passed |
-| Customer dashboard top-up | Balance and history updated | Passed |
-| Customer account isolation | Only own records displayed | Pending |
-| Super Admin login | Admin dashboard displayed | Pending |
-| Role-based access | Unauthorized access denied | Pending |
+| Customer dashboard top-up | Balance updated | Passed |
+| Customer dashboard withdrawal | Balance reduced correctly | Passed |
+| Customer account isolation | Separate customer records | Passed |
+| Super Admin login | Admin dashboard displayed | Passed |
+| Customer-to-admin access | HTTP 403 Forbidden | Passed |
+| Admin transaction monitoring | All five processed transactions displayed | Passed |
+| Admin dashboard statistics | Correct transaction metrics displayed | Passed |
 
-The backend API scenarios were manually tested during
-development. Customer login and dashboard top-up were
-verified after frontend integration.
+The backend APIs and web dashboards were manually tested using successful and declined transactions, customer authentication, account isolation, and administrator monitoring.
 
-Automated tests have not yet been added.
+All scenarios listed above passed during manual testing. Automated tests and comprehensive security testing have not yet been implemented.
 
 ## Security Implementation
 
@@ -466,3 +467,27 @@ Anusree P B
 M.Sc. Applied Data Science
 
 Developed as part of the PayTabs Java Internship Assessment.
+
+## Application Screenshots
+
+### Login Page
+![Login Page](screenshots/login.png)
+
+### Customer Dashboard
+![Customer Dashboard](screenshots/customer-dashboard.png)
+
+### Super Admin Dashboard
+![Admin Dashboard](screenshots/admin-dashboard.png)
+
+### Transaction Monitoring
+![Transaction History](screenshots/transaction-history.png)
+
+### Role-Based Access Control
+Unauthorized customer access to administrator pages is restricted with an HTTP 403 Forbidden response.
+
+![Authorization Test](screenshots/authorization-test.png)
+
+### Customer Account Isolation
+Customer Two's dashboard displays a separate account balance and transaction history.
+
+![Customer Isolation](screenshots/customer-isolation.png)
