@@ -164,60 +164,23 @@ mvn clean install
 
 This builds both System 1 and System 2.
 
-### 3. Configure the Administrator Password
+### 3. Administrator Login Configuration
 
-The administrator password is not stored directly in the
-source code.
+The application comes with a default administrator account
+for demonstration and testing purposes.
 
-Generate a BCrypt hash for a password of your choice using
-Spring Security's BCryptPasswordEncoder.
+- Username: admin
+- Password: Admin@123
 
-On Windows PowerShell, the following commands can be used
-after completing the Maven build.
+No additional password hash configuration is required
+before starting the application.
 
-```powershell
-$crypto = Get-ChildItem "$env:USERPROFILE\.m2\repository\org\springframework\security\spring-security-crypto" -Recurse -Filter "spring-security-crypto-*.jar" | Select-Object -Last 1
+For custom configurations, the default password hash
+can be overridden using the ADMIN_PASSWORD_HASH
+environment variable.
 
-$logging = Get-ChildItem "$env:USERPROFILE\.m2\repository\org\springframework\spring-jcl" -Recurse -Filter "spring-jcl-*.jar" | Select-Object -Last 1
-```
-
-Create a temporary Java file named GenerateHash.java:
-
-```java
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-
-public class GenerateHash {
-    public static void main(String[] args) {
-        char[] password = System.console()
-            .readPassword("Enter admin password: ");
-
-        BCryptPasswordEncoder encoder =
-            new BCryptPasswordEncoder();
-
-        System.out.println(
-            encoder.encode(java.nio.CharBuffer.wrap(password))
-        );
-
-        java.util.Arrays.fill(password, '\0');
-    }
-}
-```
-
-Run the file from its containing directory:
-
-```powershell
-java -cp "$($crypto.FullName);$($logging.FullName)" GenerateHash.java
-```
-
-Copy the generated hash and configure it in PowerShell:
-
-```powershell
-$env:ADMIN_PASSWORD_HASH = 'YOUR_GENERATED_BCRYPT_HASH'
-```
-
-Keep this terminal open when starting System 1.
-
-The administrator username is admin.
+The default credentials are intended for demonstration
+purposes only and should not be used in production.
 
 ### 4. Start System 2
 
